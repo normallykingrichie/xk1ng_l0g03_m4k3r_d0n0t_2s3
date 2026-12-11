@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XKing Studios — Official Luxury Logo &amp; Batch Photo Watermarker</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; }
+    body {
+      margin: 0; padding: 24px; background: #07080c; color: #f3f4f6;
+      display: flex; flex-direction: column; align-items: center; gap: 26px;
+    }
+    .header { text-align: center; max-width: 960px; }
+    .header h1 {
+      margin: 0; font-size: 24px; letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #fde68a, #d97706, #fef3c7);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .header p { margin: 6px 0 0; font-size: 13px; color: #9ca3af; }
+    .card {
+      width: 100%; max-width: 1260px; background: #11131a;
+      border: 1px solid #2b2619; border-radius: 14px; padding: 20px;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.55);
+    }
+    .section-title {
+      margin: 0 0 14px; font-size: 16px; font-weight: 700; color: #fbbf24;
+      border-bottom: 1px solid #262936; padding-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .grid-logo {
+      display: grid; grid-template-columns: 360px 1fr; gap: 22px; align-items: start;
+    }
+    @media (max-width: 920px) { .grid-logo { grid-template-columns: 1fr; } }
+    .controls { display: flex; flex-direction: column; gap: 12px; }
+    label { font-size: 12px; font-weight: 600; color: #d1d5db; display: block; margin-bottom: 4px; }
+    select, input[type="text"], input[type="file"] {
+      width: 100%; padding: 8px 10px; border-radius: 7px;
+      border: 1px solid #374151; background: #090b10; color: #f9fafb; font-size: 13px;
+    }
+    input[type="range"] { width: 100%; accent-color: #eab308; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 720px) { .row3 { grid-template-columns: 1fr; } }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+    button {
+      padding: 11px 15px; border: none; border-radius: 8px; font-weight: 700;
+      font-size: 13px; cursor: pointer; transition: 0.15s;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #fde68a, #d97706); color: #1a1102;
+    }
+    .btn-gold:hover { filter: brightness(1.08); }
+    .btn-dark {
+      background: #1f2937; color: #fde68a; border: 1px solid #92400e;
+    }
+    .btn-dark:hover { background: #374151; }
+    .btn-green { background: #16a34a; color: #f0fdf4; }
+    .btn-green:hover { background: #22c55e; }
+    .preview-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    @media (max-width: 720px) { .preview-grid { grid-template-columns: 1fr; } }
+    .canvas-box {
+      background-image:
+        linear-gradient(45deg, #181a22 25%, transparent 25%),
+        linear-gradient(-45deg, #181a22 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #181a22 75%),
+        linear-gradient(-45deg, transparent 75%, #181a22 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      background-color: #101218;
+      border: 1px solid #2d313f; border-radius: 10px; padding: 14px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .canvas-box span { font-size: 12px; font-weight: 600; color: #9ca3af; }
+    canvas.logo-prev { width: 100%; max-width: 360px; height: auto; border-radius: 8px; }
+    .dropzone {
+      border: 2px dashed #ca8a04; border-radius: 12px; padding: 24px;
+      text-align: center; background: #0c0e14; cursor: pointer; transition: 0.15s;
+    }
+    .dropzone:hover, .dropzone.drag { background: #17150e; border-color: #fde047; }
+    .dropzone strong { color: #fde047; font-size: 15px; display: block; margin-bottom: 4px; }
+    .dropzone small { color: #9ca3af; font-size: 12px; }
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px; margin-top: 16px;
+    }
+    .photo-card {
+      background: #0b0d13; border: 1px solid #272b38; border-radius: 10px;
+      padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .photo-card img {
+      width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px;
+      border: 1px solid #1f2937;
+    }
+    .photo-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12px; color: #cbd5e1;
+    }
+    .photo-meta span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .badge-info { font-size: 12px; color: #9ca3af; font-weight: 400; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>XKING STUDIOS — OFFICIAL ICON &amp; BATCH WATERMARK STUDIO</h1>
+    <p>Realistic Black &amp; Gold Metallic • Faceted Diamond X • Jeweled Gold Crown • 1-Click Batch Photo Watermarking</p>
+  </div>
+
+  <!-- SECTION 1: LOGO & WATERMARK STUDIO -->
+  <div class="card">
+    <div class="section-title">
+      <span>1. Official XKing Studios Icon &amp; Transparent Watermark</span>
+      <span class="badge-info">Output Resolution: 1024 x 1024 px PNG</span>
+    </div>
+
+    <div class="grid-logo">
+      <div class="controls">
+        <div>
+          <label>Icon Background Style</label>
+          <select id="bgMode">
+            <option value="coin">Black &amp; Gold Luxury Coin (For Profile / Discord / CurseForge)</option>
+            <option value="obsidian">Obsidian Dark Square Card (Black &amp; Gold Frame)</option>
+            <option value="transparent">Transparent Background (Pure Icon / Overlay)</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Studio Text Below Emblem</label>
+          <select id="showText">
+            <option value="yes">Show "XKING STUDIOS" Gold Engraving</option>
+            <option value="no">Icon Only (No Text)</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Custom Brand Text (English)</label>
+          <input type="text" id="brandText" value="XKING STUDIOS" />
+        </div>
+
+        <div class="row2">
+          <div>
+            <label>Gold &amp; Diamond Shine</label>
+            <input type="range" id="shinePower" min="30" max="100" value="85" />
+          </div>
+          <div>
+            <label>Watermark Transparency (%)</label>
+            <input type="range" id="wmAlpha" min="15" max="85" value="48" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-gold" id="dlLogo">Download Official Logo (.PNG)</button>
+          <button class="btn-dark" id="dlWatermark">Download Transparent Watermark (.PNG)</button>
+        </div>
+      </div>
+
+      <div class="preview-grid">
+        <div class="canvas-box">
+          <span>OFFICIAL ICON / LOGO (100% SOLID)</span>
+          <canvas id="logoCanvas" class="logo-prev" width="1024" height="1024"></canvas>
+        </div>
+        <div class="canvas-box">
+          <span>TRANSPARENT WATERMARK COPY</span>
+          <canvas id="wmCanvas" class="logo-prev" width="1024" height="1024"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: BATCH PHOTO WATERMARKER -->
+  <div class="card">
+    <div class="section-title">
+      <span>2. Batch Photo Watermarker (Upload Multiple Screenshots Once &amp; Done!)</span>
+      <span class="badge-info" id="photoCount">0 photos loaded</span>
+    </div>
+
+    <div class="controls" style="margin-bottom: 16px;">
+      <div class="row3">
+        <div>
+          <label>Watermark Placement</label>
+          <select id="wmPos">
+            <option value="br">Bottom Right (Clean Official Stamp)</option>
+            <option value="bl">Bottom Left</option>
+            <option value="tr">Top Right</option>
+            <option value="tl">Top Left</option>
+            <option value="center">Center Large Stamp</option>
+            <option value="tile">Diagonal Anti-Repost Pattern + Corner Stamp</option>
+          </select>
+        </div>
+        <div>
+          <label>Watermark Size (% of Photo Height)</label>
+          <input type="range" id="wmScale" min="10" max="55" value="24" />
+        </div>
+        <div>
+          <label>Stamp Opacity on Photos (%)</label>
+          <input type="range" id="photoWmAlpha" min="15" max="90" value="58" />
+        </div>
+      </div>
+
+      <div class="row2">
+        <div>
+          <label>Corner Copyright Text Strip (Optional, leave blank to hide)</label>
+          <input type="text" id="creditLine" value="© XKING STUDIOS • CURSEFORGE.COM/NORMALLYKINGRICHIE" />
+        </div>
+        <div>
+          <label>Optional Custom Logo Override (Uses XKing Logo above by default)</label>
+          <input type="file" id="customWmFile" accept="image/*" />
+        </div>
+      </div>
+    </div>
+
+    <div class="dropzone" id="dropZone">
+      <strong>CLICK OR DRAG &amp; DROP ALL SCREENSHOTS HERE (MULTIPLE FILES AT ONCE!)</strong>
+      <small>Select 1, 5, 10, or 20+ PNG/JPG screenshots simultaneously — processed 100% locally in your browser with zero upload lag.</small>
+      <input type="file" id="batchInput" accept="image/*" multiple style="display:none;" />
+    </div>
+
+    <div class="btn-row" style="margin-top:16px; justify-content:flex-end;">
+      <button class="btn-dark" id="clearPhotos">Clear Photos</button>
+      <button class="btn-green" id="dlZip">DOWNLOAD ALL WATERMARKED PHOTOS (.ZIP)</button>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+  </div>
+
+  <script>
+    const logoCanvas = document.getElementById("logoCanvas");
+    const logoCtx = logoCanvas.getContext("2d");
+    const wmCanvas = document.getElementById("wmCanvas");
+    const wmCtx = wmCanvas.getContext("2d");
+
+    const el = (id) => document.getElementById(id);
+
+    const appState = {
+      photos: [],       // { name, img, resultBlob, previewUrl }
+      customWmImg: null
+    };
+
+    // ---------------- REALISTIC METALLIC, DIAMOND & GEMSTONE DRAWING ----------------
+
+    function drawPoly(ctx, pts, fillStyle, strokeStyle = null, lineWidth = 1) {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.closePath();
+      if (fillStyle) {
+        ctx.fillStyle = fillStyle;
+        ctx.fill();
+      }
+      if (strokeStyle) {
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lineWidth;
+        ctx.lineJoin = "round";
+        ctx.stroke();
+      }
+    }
+
+    function drawRealisticGlint(ctx, x, y, radius, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const rg = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      rg.addColorStop(0, "rgba(255, 255, 255, 1)");
+      rg.addColorStop(0.2, "rgba(255, 248, 225, 0.75)");
+      rg.addColorStop(0.55, "rgba(255, 232, 170, 0.18)");
+      rg.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = rg;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Razor-thin optical cross streak (camera highlight, not cartoon star)
+      const gH = ctx.createLinearGradient(x - radius * 1.35, y, x + radius * 1.35, y);
+      gH.addColorStop(0, "rgba(255,255,255,0)");
+      gH.addColorStop(0.5, "rgba(255,255,255,0.95)");
+      gH.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = gH;
+      ctx.fillRect(x - radius * 1.35, y - 1.2, radius * 2.7, 2.4);
+
+      const gV = ctx.createLinearGradient(x, y - radius * 1.35, x, y + radius * 1.35);
+      gV.addColorStop(0, "rgba(255,255,255,0)");
+      gV.addColorStop(0.5, "rgba(255,255,255,0.95)");
+      gV.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = gV;
+      ctx.fillRect(x - 1.2, y - radius * 1.35, 2.4, radius * 2.7);
+      ctx.restore();
+    }
+
+    function drawRoundDiamond(ctx, cx, cy, r, goldBezel = true) {
+      ctx.save();
+      if (goldBezel) {
+        // Gold bezel seat
+        const bz = ctx.createLinearGradient(cx - r * 1.3, cy - r * 1.3, cx + r * 1.3, cy + r * 1.3);
+        bz.addColorStop(0, "#fff2b2");
+        bz.addColorStop(0.45, "#d49b27");
+        bz.addColorStop(1, "#4a2e05");
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 1.28, 0, Math.PI * 2);
+        ctx.fillStyle = bz;
+        ctx.fill();
+        ctx.strokeStyle = "#291802";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Dark jewel cavity
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 1.03, 0, Math.PI * 2);
+        ctx.fillStyle = "#0b111c";
+        ctx.fill();
+      }
+
+      // Brilliant-cut diamond circle base
+      const dg = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.05, cx, cy, r);
+      dg.addColorStop(0, "#ffffff");
+      dg.addColorStop(0.45, "#dcebf7");
+      dg.addColorStop(0.8, "#88a4bf");
+      dg.addColorStop(1, "#40566e");
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = dg;
+      ctx.fill();
+
+      // Internal radial star facets
+      for (let i = 0; i < 8; i++) {
+        const a1 = (i * Math.PI) / 4;
+        const a2 = ((i + 1) * Math.PI) / 4;
+        const xm = cx + Math.cos((a1 + a2) / 2) * r * 0.56;
+        const ym = cy + Math.sin((a1 + a2) / 2) * r * 0.56;
+        const x1 = cx + Math.cos(a1) * r;
+        const y1 = cy + Math.sin(a1) * r;
+        const x2 = cx + Math.cos(a2) * r;
+        const y2 = cy + Math.sin(a2) * r;
+        const shade = i % 2 === 0 ? "rgba(255,255,255,0.68)" : "rgba(70,98,130,0.42)";
+        drawPoly(ctx, [[xm, ym], [x1, y1], [x2, y2]], shade, "rgba(255,255,255,0.45)", 0.8);
+      }
+
+      // Crisp octagonal table facet in center
+      const tablePts = [];
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 4 + Math.PI / 8;
+        tablePts.push([cx + Math.cos(a) * r * 0.5, cy + Math.sin(a) * r * 0.5]);
+      }
+      const tg = ctx.createLinearGradient(cx - r * 0.5, cy - r * 0.5, cx + r * 0.5, cy + r * 0.5);
+      tg.addColorStop(0, "#ffffff");
+      tg.addColorStop(0.55, "#e5f2ff");
+      tg.addColorStop(1, "#a7c3de");
+      drawPoly(ctx, tablePts, tg, "rgba(255,255,255,0.85)", 0.9);
+
+      // Tiny specular dot
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(cx - r * 0.25, cy - r * 0.25, Math.max(1.5, r * 0.16), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawColoredGemstone(ctx, cx, cy, rx, ry, palette) {
+      // palette: { light, mid, dark, edge }
+      ctx.save();
+
+      // Gold mount bezel & 4 claw prongs
+      const bz = ctx.createLinearGradient(cx - rx, cy - ry, cx + rx, cy + ry);
+      bz.addColorStop(0, "#fff4bc");
+      bz.addColorStop(0.5, "#d49820");
+      bz.addColorStop(1, "#4d3006");
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx * 1.24, ry * 1.2, 0, 0, Math.PI * 2);
+      ctx.fillStyle = bz;
+      ctx.fill();
+      ctx.strokeStyle = "#2b1903";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Deep dark setting bed
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx * 1.04, ry * 1.04, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#08090d";
+      ctx.fill();
+
+      // Main faceted gem body
+      const gg = ctx.createRadialGradient(cx - rx * 0.25, cy - ry * 0.25, rx * 0.08, cx, cy, Math.max(rx, ry));
+      gg.addColorStop(0, palette.light);
+      gg.addColorStop(0.5, palette.mid);
+      gg.addColorStop(0.88, palette.dark);
+      gg.addColorStop(1, palette.edge);
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = gg;
+      ctx.fill();
+
+      // Outer bevel facets around octagon
+      const steps = 8;
+      for (let i = 0; i < steps; i++) {
+        const a1 = (i * Math.PI * 2) / steps;
+        const a2 = ((i + 1) * Math.PI * 2) / steps;
+        const ox1 = cx + Math.cos(a1) * rx;
+        const oy1 = cy + Math.sin(a1) * ry;
+        const ox2 = cx + Math.cos(a2) * rx;
+        const oy2 = cy + Math.sin(a2) * ry;
+        const ix1 = cx + Math.cos(a1) * rx * 0.56;
+        const iy1 = cy + Math.sin(a1) * ry * 0.56;
+        const ix2 = cx + Math.cos(a2) * rx * 0.56;
+        const iy2 = cy + Math.sin(a2) * ry * 0.56;
+        const highlight = (i === 4 || i === 5) ? "rgba(255,255,255,0.34)" : (i === 0 || i === 1 ? "rgba(0,0,0,0.28)" : "rgba(255,255,255,0.08)");
+        drawPoly(ctx, [[ox1, oy1], [ox2, oy2], [ix2, iy2], [ix1, iy1]], highlight, "rgba(255,255,255,0.28)", 0.9);
+      }
+
+      // Center table facet
+      const table = [];
+      for (let i = 0; i < steps; i++) {
+        const a = (i * Math.PI * 2) / steps;
+        table.push([cx + Math.cos(a) * rx * 0.56, cy + Math.sin(a) * ry * 0.56]);
+      }
+      const tg = ctx.createLinearGradient(cx - rx * 0.5, cy - ry * 0.5, cx + rx * 0.5, cy + ry * 0.5);
+      tg.addColorStop(0, palette.light);
+      tg.addColorStop(0.55, palette.mid);
+      tg.addColorStop(1, palette.dark);
+      drawPoly(ctx, table, tg, "rgba(255,255,255,0.5)", 1);
+
+      // Realistic sharp specular window highlight
+      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      ctx.beginPath();
+      ctx.ellipse(cx - rx * 0.28, cy - ry * 0.28, rx * 0.22, ry * 0.14, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 4 gold claw prongs gripping the gemstone
+      const prongAngles = [Math.PI * 0.22, Math.PI * 0.78, Math.PI * 1.22, Math.PI * 1.78];
+      prongAngles.forEach(a => {
+        const px = cx + Math.cos(a) * rx * 1.02;
+        const py = cy + Math.sin(a) * ry * 1.02;
+        ctx.beginPath();
+        ctx.arc(px, py, Math.max(3, rx * 0.14), 0, Math.PI * 2);
+        ctx.fillStyle = "#fde68a";
+        ctx.fill();
+        ctx.strokeStyle = "#4d3006";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      });
+
+      ctx.restore();
+    }
+
+    function drawFacetedDiamondX(ctx, cx, cy, scale, shine) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      // Ambient dark drop shadow behind X
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.85)";
+      ctx.shadowBlur = 26;
+      ctx.shadowOffsetY = 12;
+
+      // Base silhouette of bold beveled X
+      const tlOut = [-225, -185], tlIn = [-132, -185];
+      const trIn = [132, -185], trOut = [225, -185];
+      const brOut = [225, 185], brIn = [132, 185];
+      const blIn = [-132, 185], blOut = [-225, 185];
+      const cTop = [0, -56], cRight = [68, 0], cBot = [0, 56], cLeft = [-68, 0];
+
+      // Subtle outer diamond rim frame
+      drawPoly(ctx, [
+        tlOut, tlIn, cTop, trIn, trOut,
+        cRight, brOut, brIn, cBot, blIn, blOut, cLeft
+      ], "#1f2b3a", "#0c131d", 4);
+      ctx.restore();
+
+      // Faceted crystal planes along the 4 arms + center diamond cut!
+      const facets = [
+        // Top-Left Arm (Left outer facet + Right inner facet + Tip bevel)
+        { pts: [tlOut, [-178, -185], [-40, -18], cLeft], c1: "#ffffff", c2: "#b4cde3" },
+        { pts: [[-178, -185], tlIn, cTop, [-40, -18]], c1: "#eef7ff", c2: "#7893ae" },
+        { pts: [tlOut, tlIn, [-178, -162]], c1: "#ffffff", c2: "#d8ecff" },
+
+        // Top-Right Arm
+        { pts: [trIn, [178, -185], [40, -18], cTop], c1: "#e6f3ff", c2: "#98b4cf" },
+        { pts: [[178, -185], trOut, cRight, [40, -18]], c1: "#ffffff", c2: "#5d7791" },
+        { pts: [trIn, trOut, [178, -162]], c1: "#ffffff", c2: "#cce3f8" },
+
+        // Bottom-Left Arm
+        { pts: [cLeft, [-40, 18], [-178, 185], blOut], c1: "#cfe3f5", c2: "#50677e" },
+        { pts: [[-40, 18], cBot, blIn, [-178, 185]], c1: "#9bb7d1", c2: "#3c5064" },
+        { pts: [blOut, blIn, [-178, 162]], c1: "#dbeeff", c2: "#7c97b2" },
+
+        // Bottom-Right Arm
+        { pts: [[40, 18], cRight, brOut, [178, 185]], c1: "#eef7ff", c2: "#6b859e" },
+        { pts: [cBot, [40, 18], [178, 185], brIn], c1: "#bdd5eb", c2: "#465c72" },
+        { pts: [brOut, brIn, [178, 162]], c1: "#ffffff", c2: "#99b6d1" },
+
+        // Center Intersecting Diamond Cut Facets (subtle icy dispersion & warm gold reflection hint)
+        { pts: [cTop, [40, -18], [0, 0], [-40, -18]], c1: "#ffffff", c2: "#d4ecff" },
+        { pts: [[-40, -18], [0, 0], [-40, 18], cLeft], c1: "#f5fbff", c2: "#9bc1e2" },
+        { pts: [[40, -18], cRight, [40, 18], [0, 0]], c1: "#dff2ff", c2: "#7392b0" },
+        { pts: [[0, 0], [40, 18], cBot, [-40, 18]], c1: "#bfe0fc", c2: "#4b6782" }
+      ];
+
+      facets.forEach((f, idx) => {
+        const g = ctx.createLinearGradient(f.pts[0][0], f.pts[0][1], f.pts[2][0], f.pts[2][1]);
+        g.addColorStop(0, f.c1);
+        g.addColorStop(1, f.c2);
+        drawPoly(ctx, f.pts, g, "rgba(255,255,255,0.62)", 1.3);
+      });
+
+      // Realistic diamond inner table kite in the very center
+      const kite = [[0, -34], [38, 0], [0, 34], [-38, 0]];
+      const kg = ctx.createLinearGradient(-38, -34, 38, 34);
+      kg.addColorStop(0, "#ffffff");
+      kg.addColorStop(0.5, "#e6f5ff");
+      kg.addColorStop(1, "#9cc2e6");
+      drawPoly(ctx, kite, kg, "#ffffff", 1.8);
+
+      // Subtle warm gold reflection along top edges near the crown
+      const warmEdge = ctx.createLinearGradient(0, -190, 0, -90);
+      warmEdge.addColorStop(0, `rgba(255, 224, 130, ${(0.28 * shine).toFixed(2)})`);
+      warmEdge.addColorStop(1, "rgba(255, 224, 130, 0)");
+      drawPoly(ctx, [tlOut, tlIn, cTop, trIn, trOut, cRight, [0, 0], cLeft], warmEdge, null);
+
+      // Crisp specular outer crystal edge highlight
+      drawPoly(ctx, [
+        tlOut, tlIn, cTop, trIn, trOut,
+        cRight, brOut, brIn, cBot, blIn, blOut, cLeft
+      ], null, "rgba(255,255,255,0.85)", 2.2);
+
+      // Realistic optical glints on sharp corners
+      if (shine > 0.35) {
+        drawRealisticGlint(ctx, -206, -172, 42 * shine, 0.9 * shine);
+        drawRealisticGlint(ctx, 204, 172, 34 * shine, 0.72 * shine);
+      }
+
+      ctx.restore();
+    }
+
+    function drawJeweledGoldCrown(ctx, cx, cy, scale, shine) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      // Realistic cast shadow onto the top of the X behind/below crown
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.85)";
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 14;
+
+      // 1. Back inner dark gold depth (gives real 3D hollow interior feel!)
+      drawPoly(ctx, [
+        [-176, 62], [-212, -52], [-120, -6], [-95, -96], [0, -28],
+        [95, -96], [120, -6], [212, -52], [176, 62]
+      ], "#332005", "#1c1102", 3);
+      ctx.restore();
+
+      // 2. Main sculpted front 24K Gold Crown Spire Silhouette
+      const crownBodyPts = [
+        [-178, 66],       // bottom-left ring corner
+        [-214, -46],      // outer-left spire peak
+        [-130, 6],        // valley 1
+        [-102, -98],      // inner-left spire peak
+        [-42, -16],       // valley 2
+        [0, -138],        // TALL HERO CENTER PEAK
+        [42, -16],        // valley 3
+        [102, -98],       // inner-right spire peak
+        [130, 6],         // valley 4
+        [214, -46],       // outer-right spire peak
+        [178, 66]         // bottom-right ring corner
+      ];
+
+      // Curved bottom arc path for metallic body
+      ctx.beginPath();
+      ctx.moveTo(-178, 66);
+      ctx.lineTo(-214, -46);
+      ctx.lineTo(-130, 6);
+      ctx.lineTo(-102, -98);
+      ctx.lineTo(-42, -16);
+      ctx.lineTo(0, -138);
+      ctx.lineTo(42, -16);
+      ctx.lineTo(102, -98);
+      ctx.lineTo(130, 6);
+      ctx.lineTo(214, -46);
+      ctx.lineTo(178, 66);
+      ctx.quadraticCurveTo(0, 96, -178, 66);
+      ctx.closePath();
+
+      const goldMetal = ctx.createLinearGradient(-210, -80, 210, 70);
+      goldMetal.addColorStop(0, "#7c510a");
+      goldMetal.addColorStop(0.18, "#d49b24");
+      goldMetal.addColorStop(0.35, "#fff4bc");
+      goldMetal.addColorStop(0.50, "#eab308");
+      goldMetal.addColorStop(0.68, "#fef08a");
+      goldMetal.addColorStop(0.84, "#b7791f");
+      goldMetal.addColorStop(1, "#5c3b07");
+      ctx.fillStyle = goldMetal;
+      ctx.fill();
+
+      // Subtle vertical bevel shading per prong to make gold sculpted
+      const centerRib = ctx.createLinearGradient(0, -138, 0, 40);
+      centerRib.addColorStop(0, "rgba(255,255,255,0.45)");
+      centerRib.addColorStop(0.6, "rgba(255,240,170,0.08)");
+      centerRib.addColorStop(1, "rgba(60,35,0,0.22)");
+      drawPoly(ctx, [[0, -138], [42, -16], [0, 32], [-42, -16]], centerRib, "rgba(255,248,200,0.38)", 1.5);
+
+      ctx.strokeStyle = "#3b2504";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // 3. Molded 3D Golden Ring / Band (curved across bottom front!)
+      ctx.beginPath();
+      ctx.moveTo(-182, 28);
+      ctx.quadraticCurveTo(0, 56, 182, 28);
+      ctx.lineTo(186, 78);
+      ctx.quadraticCurveTo(0, 108, -186, 78);
+      ctx.closePath();
+
+      const bandGrad = ctx.createLinearGradient(-185, 45, 185, 85);
+      bandGrad.addColorStop(0, "#4a2e05");
+      bandGrad.addColorStop(0.16, "#b47b16");
+      bandGrad.addColorStop(0.34, "#fff2b2");
+      bandGrad.addColorStop(0.52, "#d99b1e");
+      bandGrad.addColorStop(0.72, "#fde68a");
+      bandGrad.addColorStop(0.88, "#9c6610");
+      bandGrad.addColorStop(1, "#3d2503");
+      ctx.fillStyle = bandGrad;
+      ctx.fill();
+      ctx.strokeStyle = "#2b1a03";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Top & bottom raised gold molding rails on the ring
+      ctx.beginPath();
+      ctx.moveTo(-182, 31);
+      ctx.quadraticCurveTo(0, 59, 182, 31);
+      ctx.strokeStyle = "#fff6cc";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(-185, 76);
+      ctx.quadraticCurveTo(0, 106, 185, 76);
+      ctx.strokeStyle = "#fde68a";
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
+
+      // 4. DIAMONDS STUDDED ACROSS EVERY SECTION OF THE CROWN RING (9 Diamonds!)
+      const ringCount = 9;
+      for (let i = 0; i < ringCount; i++) {
+        const t = i / (ringCount - 1); // 0..1
+        const x = -152 + t * 304;
+        // Quadratic Bezier interpolation at center of band
+        const u = 1 - t;
+        const yTop = u * u * 30 + 2 * u * t * 58 + t * t * 30;
+        const yBot = u * u * 78 + 2 * u * t * 108 + t * t * 78;
+        const yMid = (yTop + yBot) / 2;
+        const r = 13.5 - Math.abs(t - 0.5) * 4; // Slightly larger in front, foreshortened toward sides
+        drawRoundDiamond(ctx, x, yMid, r, true);
+      }
+
+      // 5. COLORFUL FACETED GEMSTONES AT FRONT TOP CENTER!
+      // Hero Center Top Ruby (Tallest centerpiece at front top)
+      drawColoredGemstone(ctx, 0, -52, 24, 30, {
+        light: "#ff8da1",
+        mid: "#dc143c",
+        dark: "#7f001d",
+        edge: "#2a0009"
+      });
+
+      // Upper Center-Left Royal Sapphire Blue
+      drawColoredGemstone(ctx, -90, -28, 17, 21, {
+        light: "#93c5fd",
+        mid: "#2563eb",
+        dark: "#1e3a8a",
+        edge: "#091538"
+      });
+
+      // Upper Center-Right Vivid Emerald Green
+      drawColoredGemstone(ctx, 90, -28, 17, 21, {
+        light: "#6ee7b7",
+        mid: "#059669",
+        dark: "#064e3b",
+        edge: "#022219"
+      });
+
+      // Flanking Front Upper Gems: Imperial Amethyst (left) & Golden Citrine/Topaz (right)
+      drawColoredGemstone(ctx, -172, -1, 13, 16, {
+        light: "#e9d5ff",
+        mid: "#9333ea",
+        dark: "#581c87",
+        edge: "#24073b"
+      });
+      drawColoredGemstone(ctx, 172, -1, 13, 16, {
+        light: "#fef08a",
+        mid: "#ea580c",
+        dark: "#9a3412",
+        edge: "#3b1104"
+      });
+
+      // 6. Gold Finial Balls & Small Diamonds on All 5 Crown Tips!
+      const tips = [
+        { x: 0, y: -144, r: 12 },
+        { x: -102, y: -103, r: 9.5 },
+        { x: 102, y: -103, r: 9.5 },
+        { x: -215, y: -50, r: 8.5 },
+        { x: 215, y: -50, r: 8.5 }
+      ];
+      tips.forEach(tp => {
+        drawRoundDiamond(ctx, tp.x, tp.y, tp.r, true);
+      });
+
+      // Optical gold crown specular glare
+      if (shine > 0.35) {
+        drawRealisticGlint(ctx, -14, -74, 38 * shine, 0.88 * shine);
+        drawRealisticGlint(ctx, 102, -104, 28 * shine, 0.7 * shine);
+      }
+
+      ctx.restore();
+    }
+
+    function renderLogoToCanvas(ctx, size, opts) {
+      ctx.clearRect(0, 0, size, size);
+      const s = size / 1024;
+      const hasText = opts.showText === "yes" && opts.brandText.trim().length > 0;
+
+      ctx.save();
+      ctx.scale(s, s);
+
+      // 1. Background Mode
+      if (opts.bgMode === "coin") {
+        // Deep Obsidian Luxury Circle + Polished 24K Gold Coin Bezel
+        const outerG = ctx.createLinearGradient(90, 90, 934, 934);
+        outerG.addColorStop(0, "#fff2b2");
+        outerG.addColorStop(0.22, "#d49b24");
+        outerG.addColorStop(0.48, "#fef08a");
+        outerG.addColorStop(0.75, "#9c6610");
+        outerG.addColorStop(1, "#4a2e05");
+        ctx.beginPath();
+        ctx.arc(512, 512, 476, 0, Math.PI * 2);
+        ctx.fillStyle = outerG;
+        ctx.fill();
+        ctx.strokeStyle = "#1f1302";
+        ctx.lineWidth = 8;
+        ctx.stroke();
+
+        // Inner beveled dark step
+        ctx.beginPath();
+        ctx.arc(512, 512, 444, 0, Math.PI * 2);
+        ctx.fillStyle = "#120c03";
+        ctx.fill();
+
+        // Brushed obsidian black center
+        const bgGrad = ctx.createRadialGradient(512, 430, 40, 512, 512, 440);
+        bgGrad.addColorStop(0, "#232630");
+        bgGrad.addColorStop(0.55, "#0e1016");
+        bgGrad.addColorStop(1, "#050608");
+        ctx.beginPath();
+        ctx.arc(512, 512, 434, 0, Math.PI * 2);
+        ctx.fillStyle = bgGrad;
+        ctx.fill();
+
+        // Hairline inner metallic gold ring
+        ctx.beginPath();
+        ctx.arc(512, 512, 412, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(234, 179, 8, 0.55)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      } else if (opts.bgMode === "obsidian") {
+        // Rounded dark luxury square emblem
+        const r = 110;
+        ctx.beginPath();
+        ctx.roundRect(36, 36, 952, 952, r);
+        const bgGrad = ctx.createRadialGradient(512, 420, 60, 512, 512, 560);
+        bgGrad.addColorStop(0, "#22252e");
+        bgGrad.addColorStop(0.6, "#0c0e13");
+        bgGrad.addColorStop(1, "#040507");
+        ctx.fillStyle = bgGrad;
+        ctx.fill();
+
+        const rim = ctx.createLinearGradient(36, 36, 988, 988);
+        rim.addColorStop(0, "#fff2b2");
+        rim.addColorStop(0.35, "#d49b24");
+        rim.addColorStop(0.65, "#fef08a");
+        rim.addColorStop(1, "#6e4608");
+        ctx.strokeStyle = rim;
+        ctx.lineWidth = 20;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.roundRect(62, 62, 900, 900, r - 20);
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.35)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+
+      // 2. Emblem Geometry (Diamond X + Jeweled Gold Crown interlocking neatly)
+      const shiftY = hasText ? -24 : 26;
+      const embScale = hasText ? 0.98 : 1.12;
+      drawFacetedDiamondX(ctx, 512, 588 + shiftY, embScale, opts.shine);
+      drawJeweledGoldCrown(ctx, 512, 326 + shiftY, embScale * 0.98, opts.shine);
+
+      // 3. Optional Gold Engraved Wordmark
+      if (hasText) {
+        const text = opts.brandText.trim().toUpperCase();
+        ctx.save();
+        ctx.font = '800 66px "Cinzel", "Georgia", "Times New Roman", serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const ty = opts.bgMode === "coin" ? 840 : 865;
+
+        ctx.shadowColor = "rgba(0, 0, 0, 0.9)";
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 5;
+
+        const tg = ctx.createLinearGradient(250, ty - 28, 774, ty + 28);
+        tg.addColorStop(0, "#b7791f");
+        tg.addColorStop(0.25, "#fff2b2");
+        tg.addColorStop(0.5, "#eab308");
+        tg.addColorStop(0.75, "#fef08a");
+        tg.addColorStop(1, "#9c6610");
+
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = "#120c02";
+        ctx.strokeText(text, 512, ty, 740);
+        ctx.fillStyle = tg;
+        ctx.fillText(text, 512, ty, 740);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    function getLogoOptions() {
+      return {
+        bgMode: el("bgMode").value,
+        showText: el("showText").value,
+        brandText: el("brandText").value,
+        shine: Number(el("shinePower").value) / 100
+      };
+    }
+
+    function refreshBrandCanvases() {
+      const opts = getLogoOptions();
+      // 1. Solid Official Logo
+      renderLogoToCanvas(logoCtx, 1024, opts);
+
+      // 2. Transparent Watermark Copy (automatically strips heavy solid background if coin/obsidian or uses pure emblem + requested alpha!)
+      const wmOpts = { ...opts, bgMode: "transparent" };
+      const tempC = document.createElement("canvas");
+      tempC.width = 1024; tempC.height = 1024;
+      renderLogoToCanvas(tempC.getContext("2d"), 1024, wmOpts);
+
+      wmCtx.clearRect(0, 0, 1024, 1024);
+      wmCtx.save();
+      wmCtx.globalAlpha = Number(el("wmAlpha").value) / 100;
+      wmCtx.drawImage(tempC, 0, 0);
+      wmCtx.restore();
+
+      // Re-stamp batch photos automatically when settings tweak
+      reprocessAllPhotos();
+    }
+
+    ["bgMode", "showText", "brandText", "shinePower", "wmAlpha"].forEach(id => {
+      el(id).addEventListener("input", refreshBrandCanvases);
+    });
+
+    function downloadCanvasPNG(canvasEl, filename) {
+      canvasEl.toBlob((blob) => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      }, "image/png");
+    }
+
+    el("dlLogo").addEventListener("click", () => downloadCanvasPNG(logoCanvas, "xking-studios-official-logo.png"));
+    el("dlWatermark").addEventListener("click", () => downloadCanvasPNG(wmCanvas, "xking-studios-watermark-transparent.png"));
+
+    // ---------------- BATCH PHOTO WATERMARKER + PURE JS ZIP BUILDER ----------------
+
+    function getStampSourceCanvas() {
+      if (appState.customWmImg) {
+        const c = document.createElement("canvas");
+        c.width = appState.customWmImg.width;
+        c.height = appState.customWmImg.height;
+        c.getContext("2d").drawImage(appState.customWmImg, 0, 0);
+        return c;
+      }
+      // Build crisp 100%-alpha transparent emblem first; opacity applied per photo slider
+      const c = document.createElement("canvas");
+      c.width = 1024; c.height = 1024;
+      renderLogoToCanvas(c.getContext("2d"), 1024, { ...getLogoOptions(), bgMode: "transparent" });
+      return c;
+    }
+
+    async function watermarkSingleImage(img, stampCanvas) {
+      const w = img.width;
+      const h = img.height;
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const ctx = c.getContext("2d");
+
+      ctx.drawImage(img, 0, 0, w, h);
+
+      const pos = el("wmPos").value;
+      const scalePct = Number(el("wmScale").value) / 100;
+      const alpha = Number(el("photoWmAlpha").value) / 100;
+      const pad = Math.max(16, Math.round(Math.min(w, h) * 0.03));
+
+      const stampH = Math.round(h * scalePct);
+      const stampW = Math.round((stampCanvas.width / stampCanvas.height) * stampH);
+
+      ctx.save();
+      if (pos === "tile") {
+        // Subtle repeating anti-theft diagonal grid across entire photo
+        ctx.save();
+        ctx.globalAlpha = Math.max(0.08, alpha * 0.28);
+        const tileS = Math.round(h * 0.22);
+        const tileW = Math.round((stampCanvas.width / stampCanvas.height) * tileS);
+        ctx.translate(w / 2, h / 2);
+        ctx.rotate(-0.42);
+        for (let ty = -h * 1.2; ty <= h * 1.2; ty += tileS * 1.65) {
+          for (let tx = -w * 1.2; tx <= w * 1.2; tx += tileW * 1.65) {
+            ctx.drawImage(stampCanvas, tx, ty, tileW, tileS);
+          }
+        }
+        ctx.restore();
+      }
+
+      // Main clean watermark stamp
+      ctx.globalAlpha = alpha;
+      let sx = w - stampW - pad;
+      let sy = h - stampH - pad;
+      if (pos === "bl") { sx = pad; sy = h - stampH - pad; }
+      else if (pos === "tr") { sx = w - stampW - pad; sy = pad; }
+      else if (pos === "tl") { sx = pad; sy = pad; }
+      else if (pos === "center") { sx = (w - stampW) / 2; sy = (h - stampH) / 2; }
+      ctx.drawImage(stampCanvas, sx, sy, stampW, stampH);
+
+      // Optional clean copyright strip at bottom edge
+      const credit = el("creditLine").value.trim();
+      if (credit) {
+        const fontSize = Math.max(13, Math.round(h * 0.022));
+        ctx.font = `700 ${fontSize}px "Segoe UI", sans-serif`;
+        ctx.textAlign = (pos === "bl") ? "right" : "left";
+        ctx.textBaseline = "bottom";
+        const tx = (pos === "bl") ? w - pad : pad;
+        const ty = h - Math.round(pad * 0.7);
+        ctx.globalAlpha = Math.min(0.9, alpha + 0.2);
+        ctx.fillStyle = "rgba(0,0,0,0.85)";
+        ctx.fillText(credit, tx + 2, ty + 2);
+        ctx.fillStyle = "#fde68a";
+        ctx.fillText(credit, tx, ty);
+      }
+      ctx.restore();
+
+      return new Promise((resolve) => {
+        c.toBlob((blob) => resolve(blob), "image/png");
+      });
+    }
+
+    async function reprocessAllPhotos() {
+      if (!appState.photos.length) return;
+      const stampCanvas = getStampSourceCanvas();
+      for (const item of appState.photos) {
+        if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+        item.resultBlob = await watermarkSingleImage(item.img, stampCanvas);
+        item.previewUrl = URL.createObjectURL(item.resultBlob);
+      }
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const gal = el("gallery");
+      gal.innerHTML = "";
+      el("photoCount").textContent = `${appState.photos.length} photo(s) ready`;
+      appState.photos.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "photo-card";
+        card.innerHTML = `
+          <img src="${item.previewUrl}" alt="${item.name}" />
+          <div class="photo-meta">
+            <span title="${item.name}">${item.name}</span>
+            <button class="btn-gold" style="padding:6px 10px; font-size:11px;" data-idx="${idx}">Download PNG</button>
+          </div>
+        `;
+        card.querySelector("button").addEventListener("click", () => {
+          const a = document.createElement("a");
+          a.href = item.previewUrl;
+          a.download = `wm_${item.name.replace(/\.[^.]+$/, "")}.png`;
+          a.click();
+        });
+        gal.appendChild(card);
+      });
+    }
+
+    function handleBatchFiles(files) {
+      const list = Array.from(files).filter(f => f.type.startsWith("image/"));
+      if (!list.length) return;
+      let loaded = 0;
+      list.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            appState.photos.push({ name: file.name, img, resultBlob: null, previewUrl: "" });
+            loaded++;
+            if (loaded === list.length) reprocessAllPhotos();
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const dropZone = el("dropZone");
+    const batchInput = el("batchInput");
+    dropZone.addEventListener("click", () => batchInput.click());
+    batchInput.addEventListener("change", (e) => handleBatchFiles(e.target.files));
+    dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("drag"); });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("drag"));
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("drag");
+      handleBatchFiles(e.dataTransfer.files);
+    });
+
+    el("customWmFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) { appState.customWmImg = null; reprocessAllPhotos(); return; }
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => { appState.customWmImg = img; reprocessAllPhotos(); };
+        img.src = r.result;
+      };
+      r.readAsDataURL(file);
+    });
+
+    ["wmPos", "wmScale", "photoWmAlpha", "creditLine"].forEach(id => {
+      el(id).addEventListener("input", reprocessAllPhotos);
+    });
+
+    el("clearPhotos").addEventListener("click", () => {
+      appState.photos.forEach(p => p.previewUrl && URL.revokeObjectURL(p.previewUrl));
+      appState.photos = [];
+      batchInput.value = "";
+      renderGallery();
+    });
+
+    // Zero-Dependency Pure JS ZIP Builder (Store method 0 + CRC32)
+    const crcTable = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32(bytes) {
+      let c = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+      return (c ^ 0xffffffff) >>> 0;
+    }
+
+    async function buildZipBlob(entries) {
+      const parts = [];
+      const central = [];
+      let offset = 0;
+      const enc = new TextEncoder();
+
+      for (const entry of entries) {
+        const nameBytes = enc.encode(entry.filename);
+        const data = new Uint8Array(await entry.blob.arrayBuffer());
+        const crc = crc32(data);
+
+        // Local file header (30 bytes + name)
+        const lh = new ArrayBuffer(30 + nameBytes.length);
+        const lv = new DataView(lh);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0, true);
+        lv.setUint16(8, 0, true); // method 0 (store)
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, data.length, true);
+        lv.setUint32(22, data.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        new Uint8Array(lh, 30).set(nameBytes);
+
+        parts.push(lh, data);
+
+        // Central directory header (46 bytes + name)
+        const ch = new ArrayBuffer(46 + nameBytes.length);
+        const cv = new DataView(ch);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        new Uint8Array(ch, 46).set(nameBytes);
+
+        central.push(ch);
+        offset += lh.byteLength + data.length;
+      }
+
+      let centralSize = 0;
+      central.forEach(c => centralSize += c.byteLength);
+
+      // End of central directory (22 bytes)
+      const eocd = new ArrayBuffer(22);
+      const ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...parts, ...central, eocd], { type: "application/zip" });
+    }
+
+    el("dlZip").addEventListener("click", async () => {
+      if (!appState.photos.length) {
+        alert("Please upload at least 1 screenshot first!");
+        return;
+      }
+      const entries = appState.photos.map((p, i) => ({
+        filename: `${String(i + 1).padStart(2, "0")}_xking_${p.name.replace(/[^\w.\-]/g, "_").replace(/\.[^.]+$/, "")}.png`,
+        blob: p.resultBlob
+      }));
+      const zipBlob = await buildZipBlob(entries);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(zipBlob);
+      a.download = "xking-watermarked-photos.zip";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    });
+
+    // Initial render
+    refreshBrandCanvases();
+  </script>
+</body>
+</html>
